@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê — Victor Sanson | Capital Concreto</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#060606;--bg2:#0c0c0c;--bg3:#141414;--bg4:#1a1a1a;--orange:#E8672A;--orange-l:#F28A55;--orange-d:#C4501A;--green:#2ECC71;--gold:#D4A853;--red:#E74C3C;--text:#f0ece6;--text2:#a8a29e;--text3:#6b6560;--border:rgba(255,255,255,.05);--glow:rgba(232,103,42,.06)}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.page{max-width:900px;margin:0 auto;padding:48px 40px}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding-bottom:32px;border-bottom:1px solid var(--border);margin-bottom:48px}
+.logo-area{display:flex;align-items:center;gap:16px}
+.logo-mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--orange-d));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:20px;color:#fff}
+.logo-text{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text3)}
+.logo-text span{display:block;font-size:14px;letter-spacing:0;color:var(--text);text-transform:none;margin-top:2px}
+.doc-tag{padding:6px 16px;border-radius:100px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;border:1px solid rgba(232,103,42,.2);background:rgba(232,103,42,.06);color:var(--orange)}
+
+/* HERO PROFILE */
+.profile-hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px;align-items:center}
+.profile-name{font-family:'Playfair Display',serif;font-size:42px;font-weight:700;line-height:1.15;margin-bottom:8px}
+.profile-name span{color:var(--orange)}
+.profile-role{font-size:16px;color:var(--orange);font-weight:600;margin-bottom:16px}
+.profile-bio{font-size:14px;color:var(--text2);font-weight:300;line-height:1.8}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+.stat-val{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--orange)}
+.stat-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+
+/* SECTIONS */
+.section{margin-bottom:48px}
+.section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:var(--orange);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1.2;margin-bottom:20px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:48px 0}
+
+/* TIMELINE CAREER */
+.career{position:relative;margin-top:24px}
+.career-item{display:grid;grid-template-columns:140px 1fr;gap:24px;margin-bottom:32px;position:relative;padding-left:24px}
+.career-item::before{content:'';position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;border:2px solid var(--orange);background:var(--bg)}
+.career-item::after{content:'';position:absolute;left:4px;top:22px;width:2px;height:calc(100% + 12px);background:var(--border)}
+.career-item:last-child::after{display:none}
+.career-period{font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+.career-company{font-size:18px;font-weight:700;margin-bottom:2px}
+.career-title{font-size:13px;color:var(--orange);font-weight:600;margin-bottom:6px}
+.career-desc{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* FIT ANALYSIS */
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.fit-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.fit-card.high{border-color:rgba(46,204,113,.15)}
+.fit-card.high::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+.fit-card.med{border-color:rgba(212,168,83,.15)}
+.fit-card.med::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold)}
+.fit-card.alert{border-color:rgba(231,76,60,.15)}
+.fit-card.alert::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--red)}
+.fit-icon{font-size:24px;margin-bottom:10px}
+.fit-title{font-size:14px;font-weight:700;margin-bottom:4px}
+.fit-desc{font-size:12px;color:var(--text2);line-height:1.6}
+.fit-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+.fit-tag.green{background:rgba(46,204,113,.1);color:var(--green)}
+.fit-tag.gold{background:rgba(212,168,83,.1);color:var(--gold)}
+.fit-tag.red{background:rgba(231,76,60,.1);color:var(--red)}
+
+/* SCORE */
+.score-section{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;margin:48px 0;position:relative;overflow:hidden}
+.score-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),var(--green))}
+.score-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.score-big{font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:var(--green)}
+.score-big span{font-size:24px;color:var(--text3)}
+.score-label{font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:2px}
+.score-verdict{font-size:18px;font-weight:700;color:var(--green)}
+.score-bars{display:grid;gap:14px}
+.score-bar-item{display:grid;grid-template-columns:160px 1fr 40px;align-items:center;gap:16px}
+.score-bar-name{font-size:12px;font-weight:600;color:var(--text2)}
+.score-bar-track{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:3px;transition:width .6s}
+.score-bar-fill.s9{width:90%;background:var(--green)}
+.score-bar-fill.s8{width:80%;background:var(--green)}
+.score-bar-fill.s7{width:70%;background:var(--gold)}
+.score-bar-fill.s6{width:60%;background:var(--gold)}
+.score-bar-val{font-size:12px;font-weight:700;text-align:right}
+
+/* RECOMMENDATION */
+.rec-box{background:linear-gradient(135deg,rgba(232,103,42,.06),rgba(232,103,42,.02));border:1px solid rgba(232,103,42,.15);border-radius:16px;padding:32px;margin-top:32px}
+.rec-title{font-size:16px;font-weight:700;color:var(--orange);margin-bottom:12px}
+.rec-text{font-size:14px;color:var(--text2);line-height:1.8}
+.rec-text strong{color:var(--text)}
+
+/* FOOTER */
+.footer{text-align:center;padding-top:40px;border-top:1px solid var(--border);margin-top:48px}
+.footer-text{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:2px}
+
+/* PRINT */
+@media print{
+body{background:#060606!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{padding:32px 28px}
+.profile-hero{gap:32px}
+.score-section{break-inside:avoid}
+}
+@media(max-width:768px){
+.profile-hero{grid-template-columns:1fr}
+.profile-stats{grid-template-columns:1fr 1fr}
+.fit-grid{grid-template-columns:1fr}
+.career-item{grid-template-columns:1fr;padding-left:24px}
+.career-period{margin-bottom:0}
+.score-bar-item{grid-template-columns:120px 1fr 30px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="header">
+<div class="logo-area">
+<div class="logo-mark">CC</div>
+<div class="logo-text">CAPITAL CONCRETO<span>Growth Comercial</span></div>
+</div>
+<div class="doc-tag">Dossiê Candidato</div>
+</div>
+
+<!-- HERO -->
+<div class="profile-hero">
+<div>
+<div class="profile-name">Victor <span>Sanson</span></div>
+<div class="profile-role">Candidato — Diretor Comercial</div>
+<div class="profile-bio">Executivo com +20 anos em estratégia comercial, gestão de pessoas e desenvolvimento de negócios. Histórico sólido nos setores de saúde e farma. Perfil de liderança com experiência em go-to-market, expansão internacional e montagem de times.</div>
+</div>
+<div class="profile-stats">
+<div class="stat-card">
+<div class="stat-val">+20</div>
+<div class="stat-label">Anos de experiência</div>
+</div>
+<div class="stat-card">
+<div class="stat-val">CCO</div>
+<div class="stat-label">Último cargo</div>
+</div>
+<div class="stat-card">
+<div class="stat-val">SP</div>
+<div class="stat-label">Localização</div>
+</div>
+<div class="stat-card">
+<div class="stat-val">+500</div>
+<div class="stat-label">Conexões LinkedIn</div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TRAJETÓRIA -->
+<div class="section">
+<div class="section-label">Trajetória Profissional</div>
+<div class="section-title">Carreira Executiva</div>
+
+<div class="career">
+<div class="career-item">
+<div class="career-period">Atual</div>
+<div>
+<div class="career-company">Grupo GH Health & Wealth</div>
+<div class="career-title">Fundador / Executivo</div>
+<div class="career-desc">Grupo com foco duplo em saúde e gestão patrimonial. Sem presença digital pública — provável projeto em fase inicial ou holding pessoal. Universidade: UEPG (Paraná).</div>
+</div>
+</div>
+<div class="career-item">
+<div class="career-period">Anterior</div>
+<div>
+<div class="career-company">Biocare</div>
+<div class="career-title">CCO & Board Member</div>
+<div class="career-desc">Estruturou modelos de go-to-market, conduziu projetos de expansão internacional e liderou equipes multifuncionais em negociações estratégicas de alto impacto no setor de saúde.</div>
+</div>
+</div>
+<div class="career-item">
+<div class="career-period">Anterior</div>
+<div>
+<div class="career-company">Eurofarma</div>
+<div class="career-title">Executivo Comercial</div>
+<div class="career-desc">Consolidou expertise no setor farmacêutico. Venda consultiva, relacionamento com decisores, gestão de carteira B2B de alto valor.</div>
+</div>
+</div>
+<div class="career-item">
+<div class="career-period">Início</div>
+<div>
+<div class="career-company">Wise Up</div>
+<div class="career-title">Líder Comercial — Destaque Nacional</div>
+<div class="career-desc">Reconhecido nacionalmente por resultados expressivos em vendas diretas e liderança de times comerciais. Modelo corpo a corpo, franqueados, metas agressivas — <strong>idêntico ao modelo CAPTO</strong>.</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPETÊNCIAS -->
+<div class="section">
+<div class="section-label">Análise de Competências</div>
+<div class="section-title">Aderência ao Projeto CAPTO</div>
+
+<div class="fit-grid">
+<div class="fit-card high">
+<div class="fit-icon">🎯</div>
+<div class="fit-title">Vendas Diretas & Corpo a Corpo</div>
+<div class="fit-desc">Wise Up é escola de vendas diretas — modelo idêntico ao CAPTO. Venda de relacionamento, rede própria, metas agressivas. Sabe que "ninguém acorda querendo comprar".</div>
+<span class="fit-tag green">Fit Perfeito</span>
+</div>
+<div class="fit-card high">
+<div class="fit-icon">👥</div>
+<div class="fit-title">Montagem de Times</div>
+<div class="fit-desc">CCO da Biocare = montou e liderou operação comercial inteira. Go-to-market, times multifuncionais, negociações estratégicas. Exatamente o que o cargo de Diretor pede.</div>
+<span class="fit-tag green">Fit Perfeito</span>
+</div>
+<div class="fit-card high">
+<div class="fit-icon">📊</div>
+<div class="fit-title">CRM & Previsibilidade</div>
+<div class="fit-desc">Especialista em alinhar estratégia comercial a modelos de CRM. Garante previsibilidade e escala — Capital precisa disso pra sair de R$ 6M para R$ 35M/mês.</div>
+<span class="fit-tag green">Fit Perfeito</span>
+</div>
+<div class="fit-card high">
+<div class="fit-icon">🤝</div>
+<div class="fit-title">Customer Success & Retenção</div>
+<div class="fit-desc">Experiência em jornada do cliente e fidelização. Com churn estimado de 5% no CAPTO, alguém que entende CS pode fazer diferença brutal na retenção de investidores.</div>
+<span class="fit-tag green">Fit Perfeito</span>
+</div>
+<div class="fit-card med">
+<div class="fit-icon">🏗️</div>
+<div class="fit-title">Mercado Imobiliário</div>
+<div class="fit-desc">Sem histórico documentado em imobiliário ou investimentos. Mas CCO de saúde + farma = venda consultiva de alto ticket. A curva de aprendizado do produto é curta.</div>
+<span class="fit-tag gold">Adaptável</span>
+</div>
+<div class="fit-card med">
+<div class="fit-icon">🔍</div>
+<div class="fit-title">Grupo GH (Atual)</div>
+<div class="fit-desc">Zero presença digital — pode ser projeto em formação, holding pessoal, ou fase de transição. Precisa validar: se é dono, se está saindo, se está disponível full-time.</div>
+<span class="fit-tag gold">Validar</span>
+</div>
+</div>
+</div>
+
+<!-- SCORE -->
+<div class="score-section">
+<div class="score-header">
+<div>
+<div class="score-label">Score de Aderência</div>
+<div class="score-big">8.5<span>/10</span></div>
+</div>
+<div style="text-align:right">
+<div class="score-verdict">Altamente Recomendado</div>
+<div style="font-size:12px;color:var(--text3);margin-top:4px">Para o cargo de Diretor Comercial</div>
+</div>
+</div>
+<div class="score-bars">
+<div class="score-bar-item">
+<div class="score-bar-name">Vendas Diretas</div>
+<div class="score-bar-track"><div class="score-bar-fill s9"></div></div>
+<div class="score-bar-val">9.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Liderança de Times</div>
+<div class="score-bar-track"><div class="score-bar-fill s9"></div></div>
+<div class="score-bar-val">9.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">CRM & Processos</div>
+<div class="score-bar-track"><div class="score-bar-fill s9"></div></div>
+<div class="score-bar-val">9.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Go-to-Market</div>
+<div class="score-bar-track"><div class="score-bar-fill s9"></div></div>
+<div class="score-bar-val">9.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Customer Success</div>
+<div class="score-bar-track"><div class="score-bar-fill s8"></div></div>
+<div class="score-bar-val">8.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Mercado Imobiliário</div>
+<div class="score-bar-track"><div class="score-bar-fill s6"></div></div>
+<div class="score-bar-val">6.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Rede de Contatos</div>
+<div class="score-bar-track"><div class="score-bar-fill s8"></div></div>
+<div class="score-bar-val">8.0</div>
+</div>
+<div class="score-bar-item">
+<div class="score-bar-name">Disponibilidade</div>
+<div class="score-bar-track"><div class="score-bar-fill s7"></div></div>
+<div class="score-bar-val">7.0</div>
+</div>
+</div>
+</div>
+
+<!-- RECOMENDAÇÃO -->
+<div class="rec-box">
+<div class="rec-title">Recomendação Estratégica</div>
+<div class="rec-text">
+Victor Sanson não é perfil de consultor — é <strong>candidato a Diretor Comercial</strong>. Com +20 anos de carreira, passagem pela Wise Up (vendas diretas corpo a corpo), CCO da Biocare (montou operação comercial inteira) e especialização em CRM/Customer Success, ele tem exatamente o que a Capital Concreto precisa para liderar os 200 consultores do projeto CAPTO.
+<br><br>
+<strong>Pontos a validar na entrevista:</strong> faixa salarial atual (espera-se R$ 40-80k), disponibilidade full-time, situação do Grupo GH, e apetite por modelo de comissão (R$ 5k fixo + 1% sobre carteira do time).
+<br><br>
+<strong>Posição sugerida:</strong> Diretor Comercial — Operação CAPTO<br>
+<strong>Remuneração:</strong> R$ 5.000 fixo + 1% comissão sobre carteira<br>
+<strong>Start:</strong> D-Day 11/maio — liderar onboard dos 20 primeiros consultores
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+<div class="footer-text">Capital Concreto — Growth Comercial | Dossiê gerado em 16/04/2026 | Confidencial</div>
+</div>
+
+</div>
+</body>
+</html>
